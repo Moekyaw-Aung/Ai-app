@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { GoogleGenAI, Type } from '@google/genai';
 import { ApiKeyGate } from './ApiKeyGate';
 import { BannerPreview } from './BannerPreview';
-import { Loader2, Image as ImageIcon, Layout, Type as TypeIcon, Link as LinkIcon, Sparkles, AlertCircle } from 'lucide-react';
+import { Loader2, Image as ImageIcon, Layout, Type as TypeIcon, Link as LinkIcon, Sparkles, AlertCircle, Palette } from 'lucide-react';
 
 const BANNER_SIZES = [
   { name: 'Medium Rectangle', width: 300, height: 250 },
@@ -22,6 +22,11 @@ function MainApp() {
   const [url, setUrl] = useState('');
   const [aspectRatio, setAspectRatio] = useState('16:9');
   const [imageSize, setImageSize] = useState('1K');
+  
+  const [headlineColor, setHeadlineColor] = useState('#ffffff');
+  const [subheadlineColor, setSubheadlineColor] = useState('#ffffff');
+  const [ctaTextColor, setCtaTextColor] = useState('#ffffff');
+  const [ctaBgColor, setCtaBgColor] = useState('#2563eb');
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -199,6 +204,69 @@ Generate the following for a banner ad campaign:
             </div>
           </div>
 
+          <div className="h-px bg-gray-100 w-full my-2"></div>
+
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2">
+              <Palette size={16} className="text-blue-500" />
+              Brand Colors
+            </h3>
+            
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1.5">Headline</label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={headlineColor}
+                    onChange={(e) => setHeadlineColor(e.target.value)}
+                    className="w-8 h-8 rounded cursor-pointer border-0 p-0"
+                  />
+                  <span className="text-xs text-gray-500 uppercase">{headlineColor}</span>
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1.5">Subheadline</label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={subheadlineColor}
+                    onChange={(e) => setSubheadlineColor(e.target.value)}
+                    className="w-8 h-8 rounded cursor-pointer border-0 p-0"
+                  />
+                  <span className="text-xs text-gray-500 uppercase">{subheadlineColor}</span>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1.5">CTA Text</label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={ctaTextColor}
+                    onChange={(e) => setCtaTextColor(e.target.value)}
+                    className="w-8 h-8 rounded cursor-pointer border-0 p-0"
+                  />
+                  <span className="text-xs text-gray-500 uppercase">{ctaTextColor}</span>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1.5">CTA Background</label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={ctaBgColor}
+                    onChange={(e) => setCtaBgColor(e.target.value)}
+                    className="w-8 h-8 rounded cursor-pointer border-0 p-0"
+                  />
+                  <span className="text-xs text-gray-500 uppercase">{ctaBgColor}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {error && (
             <div className="p-3 bg-red-50 border border-red-100 rounded-lg flex items-start gap-2 text-red-700 text-sm">
               <AlertCircle size={16} className="shrink-0 mt-0.5" />
@@ -251,6 +319,12 @@ Generate the following for a banner ad campaign:
                   image={generatedImage!}
                   copy={adCopy!}
                   url={url}
+                  colors={{
+                    headline: headlineColor,
+                    subheadline: subheadlineColor,
+                    ctaText: ctaTextColor,
+                    ctaBg: ctaBgColor
+                  }}
                 />
               ))}
             </div>

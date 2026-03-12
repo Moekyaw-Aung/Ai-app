@@ -21,9 +21,15 @@ interface BannerPreviewProps {
   image: string;
   copy: AdCopy;
   url: string;
+  colors: {
+    headline: string;
+    subheadline: string;
+    ctaText: string;
+    ctaBg: string;
+  };
 }
 
-export function BannerPreview({ size, image, copy, url }: BannerPreviewProps) {
+export function BannerPreview({ size, image, copy, url, colors }: BannerPreviewProps) {
   const bannerRef = useRef<HTMLDivElement>(null);
 
   const handleDownload = async () => {
@@ -88,14 +94,20 @@ export function BannerPreview({ size, image, copy, url }: BannerPreviewProps) {
             <div className={`flex flex-col ${isHorizontal ? 'max-w-[60%]' : 'mb-4'}`}>
               <h3 
                 className="font-bold leading-tight" 
-                style={{ fontSize: Math.max(12, Math.min(size.width, size.height) * (isSmall ? 0.12 : 0.08)) }}
+                style={{ 
+                  fontSize: Math.max(12, Math.min(size.width, size.height) * (isSmall ? 0.12 : 0.08)),
+                  color: colors.headline
+                }}
               >
                 {copy.headline}
               </h3>
               {!isSmall && size.height >= 90 && size.width >= 160 && (
                 <p 
                   className="opacity-90 mt-1.5 font-medium" 
-                  style={{ fontSize: Math.max(10, Math.min(size.width, size.height) * 0.05) }}
+                  style={{ 
+                    fontSize: Math.max(10, Math.min(size.width, size.height) * 0.05),
+                    color: colors.subheadline
+                  }}
                 >
                   {copy.subheadline}
                 </p>
@@ -103,8 +115,12 @@ export function BannerPreview({ size, image, copy, url }: BannerPreviewProps) {
             </div>
             <div className={`${isHorizontal ? 'shrink-0' : 'w-full'}`}>
               <div 
-                className="bg-blue-600 text-white font-bold rounded text-center px-4 py-2 shadow-lg tracking-wide uppercase" 
-                style={{ fontSize: Math.max(9, Math.min(size.width, size.height) * (isSmall ? 0.08 : 0.05)) }}
+                className="font-bold rounded text-center px-4 py-2 shadow-lg tracking-wide uppercase" 
+                style={{ 
+                  fontSize: Math.max(9, Math.min(size.width, size.height) * (isSmall ? 0.08 : 0.05)),
+                  color: colors.ctaText,
+                  backgroundColor: colors.ctaBg
+                }}
               >
                 {copy.cta}
               </div>
